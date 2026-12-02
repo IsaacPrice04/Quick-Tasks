@@ -24,113 +24,145 @@ public class Main {
 	private JButton[] calendarButtons = new JButton[42];
 	private JButton leftArrow = new JButton("<");
 	private JButton rightArrow = new JButton(">");
+	private JLabel sideBarField;
+	private JButton[] sideBarButtons = new JButton[7];
+
 	
 	
 	public Main() {
-		
-		//sets the current month and year DONT FORGET to CHANGE TO USER INPUT LATER
-		 int year = 2026;
-	     int month = 12;
-		
-		
-		frame = new JFrame("QuickTasks");
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.setSize(550, 650);
-	    frame.setLocationRelativeTo(null);
-	    frame.setBackground(Color.BLACK);
-	    
-	    frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
-	    
-	    frame.setVisible(true);
-	    
-	    //brings in the main panel for view 
-	    JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        mainPanel.setBackground(Color.black);
-        
-        
-       
-       
-        
-       
-     // Create calendar panel
-       JPanel calendarPanel = new JPanel();
-        calendarPanel.setLayout(new GridLayout(6, 7));
 
-        // Create the 42 calendar buttons
-        for (int i = 0; i < 42; i++) {
+    // Current month and year
+    int year = 2026;
+    int month = 12;
 
-            calendarButtons[i] = new JButton();
-            calendarButtons[i].setHorizontalAlignment(SwingConstants.LEFT);
-            calendarButtons[i].setVerticalAlignment(SwingConstants.TOP);
+    frame = new JFrame("QuickTasks");
+    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    frame.setSize(550, 650);
+    frame.setLocationRelativeTo(null);
+    frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
 
-            calendarPanel.add(calendarButtons[i]);
-        }
-        
-        
-        
-        // Create weekday header panel
-        JPanel weekdayPanel = new JPanel(new GridLayout(1, 7));
+    // Main panel
+    JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+    mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+    mainPanel.setBackground(Color.BLACK);
 
-        String[] weekdays = {
-            "Sunday", "Monday", "Tuesday",
-            "Wednesday", "Thursday", "Friday", "Saturday"
-        };
-        
-        
-        
-        
-        monthHeader = new JLabel("December 2026", SwingConstants.CENTER);
+    // Calendar panel
+    JPanel calendarPanel = new JPanel(new GridLayout(6, 7));
+    
 
-        monthHeader.setFont(new Font("Arial", Font.BOLD, 24));
-
-        monthHeader.setBorder(
-            BorderFactory.createEmptyBorder(10, 0, 15, 0)
-           
-        );
-        
-        
-        
-        
-        // Add weekday names
-        for (String weekday : weekdays) {
-
-            JLabel label = new JLabel(weekday, SwingConstants.CENTER);
-
-            weekdayPanel.add(label);
-        
-
-        // Populate the calendar AFTER creating the buttons
-        updateCalendar(2026, 12);
+    for (int i = 0; i < 42; i++) {
+        calendarButtons[i] = new JButton();
+        calendarButtons[i].setHorizontalAlignment(SwingConstants.LEFT);
+        calendarButtons[i].setVerticalAlignment(SwingConstants.TOP);
+        calendarButtons[i].setMargin(new Insets(8, 8, 0, 0));
+        calendarPanel.add(calendarButtons[i]);
+    }
 
     
-     // Create a panel to hold the header and calendar
-        JPanel calendarContainer = new JPanel(new BorderLayout());
+    
+    
+    
+    // Weekday Panel
+    JPanel weekdayPanel = new JPanel(new GridLayout(1, 7));
+   
 
-     // Create a panel for the month header and weekdays
-        JPanel topPanel = new JPanel(new BorderLayout());
+    String[] weekdays = {
+        "Sunday", "Monday", "Tuesday",
+        "Wednesday", "Thursday", "Friday", "Saturday"
+    };
 
-        // Add month name
-        topPanel.add(monthHeader, BorderLayout.NORTH);
-
-        // Add weekday names
-        topPanel.add(weekdayPanel, BorderLayout.SOUTH);
-
-        // Add top panel and calendar panel
-        calendarContainer.add(topPanel, BorderLayout.NORTH);
-
-        calendarContainer.add(calendarPanel, BorderLayout.CENTER);
-       
-
-        // Add everything to main panel
-        mainPanel.add(calendarContainer, BorderLayout.CENTER);
-        frame.add(mainPanel);
-        
-        
-        
-        
-}
+    for (String weekday : weekdays) {
+        JLabel label = new JLabel(weekday, SwingConstants.CENTER);
+        weekdayPanel.add(label);
     }
+
+    
+    
+    
+    
+    // Month header
+    monthHeader = new JLabel("", SwingConstants.CENTER);
+    monthHeader.setFont(new Font("Arial", Font.BOLD, 24));
+    monthHeader.setBorder(BorderFactory.createEmptyBorder(10, 0, 15, 0));
+    
+    
+    
+    
+ // Sidebar panel
+    JPanel sideBarPanel = new JPanel(new BorderLayout());
+    sideBarPanel.setPreferredSize(new Dimension(140, 0));
+
+    // Sidebar heading
+    sideBarField = new JLabel("QT", SwingConstants.CENTER);
+    sideBarField.setFont(new Font("Arial", Font.BOLD, 20));
+    sideBarField.setBorder(BorderFactory.createEmptyBorder(15, 5, 15, 5));
+
+    sideBarPanel.add(sideBarField, BorderLayout.NORTH);
+
+    // Panel to hold sidebar buttons vertically
+    JPanel sideButtonPanel = new JPanel(new GridLayout(7, 1, 0, 2));
+    sideButtonPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
+    String[] sidebarOptions = {
+        "Tasks",
+        "Schedule",
+        "Routines",
+        "Reminders",
+        "Search",
+        "Inbox",
+        "Settings"
+    };
+    // for loop to create the side bar buttons
+    for (int i = 0; i < 7; i++) {
+        sideBarButtons[i] = new JButton(sidebarOptions[i]);
+
+        sideBarButtons[i].setHorizontalAlignment(SwingConstants.LEFT);
+        sideBarButtons[i].setFocusPainted(false);
+        sideBarButtons[i].setBorderPainted(false);
+        sideBarButtons[i].setContentAreaFilled(false);
+        sideBarButtons[i].setMargin(new Insets(5, 10, 5, 5));
+        sideBarButtons[i].setFont(new Font("Arial", Font.PLAIN, 13));
+
+     // Makes the button respond when clicked, Change actions later.
+     sideBarButtons[i].addActionListener(e -> {
+         String buttonName = e.getActionCommand();
+         System.out.println(buttonName + " clicked!");
+         });
+
+     sideButtonPanel.add(sideBarButtons[i]);
+    }
+    sideBarPanel.add(sideButtonPanel, BorderLayout.CENTER);
+
+    
+ // Weekdays and calendar together
+    JPanel calendarContent = new JPanel(new BorderLayout());
+
+    calendarContent.add(weekdayPanel, BorderLayout.NORTH);
+    calendarContent.add(calendarPanel, BorderLayout.CENTER);
+    //Calendar container
+    JPanel calendarContainer = new JPanel(new BorderLayout());
+
+    calendarContainer.add(monthHeader, BorderLayout.NORTH);
+    calendarContainer.add(calendarContent, BorderLayout.CENTER);
+    calendarContainer.add(sideBarPanel, BorderLayout.WEST);
+  
+
+   
+
+    // Add calendar to main panel
+    mainPanel.add(calendarContainer, BorderLayout.CENTER);
+
+    // Add main panel to frame
+    frame.add(mainPanel);
+
+    // Populate calendar
+    updateCalendar(year, month);
+
+    // Display frame 
+    frame.setVisible(true);
+}
+  
+    
         
         	
         
@@ -146,7 +178,7 @@ public class Main {
 
 	    YearMonth yearMonth = YearMonth.of(year, month);
 	    monthHeader.setText(yearMonth.getMonth() + " " + year);
-	   
+	    sideBarField.setText("QT");
 
 	      
 	    // brings in the days of the month
