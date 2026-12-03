@@ -26,15 +26,13 @@ public class Main {
 	private JButton rightArrow = new JButton(">");
 	private JLabel sideBarField;
 	private JButton[] sideBarButtons = new JButton[7];
-
+	private int currentYear = 2026;
+	private int currentMonth = 12;
 	
 	
 	public Main() {
 
-    // Current month and year
-    int year = 2026;
-    int month = 12;
-
+   
     frame = new JFrame("QuickTasks");
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     frame.setSize(550, 650);
@@ -84,11 +82,40 @@ public class Main {
     monthHeader = new JLabel("", SwingConstants.CENTER);
     monthHeader.setFont(new Font("Arial", Font.BOLD, 24));
     monthHeader.setBorder(BorderFactory.createEmptyBorder(10, 0, 15, 0));
+    JPanel monthNavigationPanel = new JPanel(new FlowLayout(FlowLayout.CENTER,15,10));
+    leftArrow.setText("<");
+    rightArrow.setText(">");
+    
+    leftArrow.setFocusPainted(false);
+    rightArrow.setFocusPainted(false);
+    
+    monthNavigationPanel.add(leftArrow,BorderLayout.WEST);
+    monthNavigationPanel.add(monthHeader,BorderLayout.CENTER);
+    monthNavigationPanel.add(rightArrow,BorderLayout.EAST);
+    
+    leftArrow.addActionListener(e -> {
+    	currentMonth--;
+    	if(currentMonth < 1) {
+    		currentMonth = 12;
+    		currentYear--;
+    	}
+    	updateCalendar(currentYear,currentMonth);
+    	});
+    rightArrow.addActionListener(e -> {
+    	currentMonth++;
+    	if(currentMonth > 12) {
+    		currentMonth = 1;
+    		currentYear++;
+    	}
+    	updateCalendar(currentYear,currentMonth);
+    	});
+    	
+    
+    	
+	
     
     
-    
-    
- // Sidebar panel
+    // Sidebar panel
     JPanel sideBarPanel = new JPanel(new BorderLayout());
     sideBarPanel.setPreferredSize(new Dimension(140, 0));
 
@@ -126,7 +153,28 @@ public class Main {
      // Makes the button respond when clicked, Change actions later.
      sideBarButtons[i].addActionListener(e -> {
          String buttonName = e.getActionCommand();
-         System.out.println(buttonName + " clicked!");
+          if(buttonName.equals("Reminders")) {
+        	  new RemindersWindow();
+          }
+          if(buttonName.equals("Tasks")) {
+        	  new Tasks();
+          }
+          if(buttonName.equals("Schedule")) {
+        	  new Schedule();
+          }
+          if(buttonName.equals("Routines")) {
+        	  new Routines();
+          }
+          if(buttonName.equals("Search")) {
+        	  new Search();
+          }
+          if(buttonName.equals("Inbox")) {
+        	  new Inbox();
+          }
+          if(buttonName.equals("Settings")) {
+        	  new Settings();
+          }
+         
          });
 
      sideButtonPanel.add(sideBarButtons[i]);
@@ -142,7 +190,7 @@ public class Main {
     //Calendar container
     JPanel calendarContainer = new JPanel(new BorderLayout());
 
-    calendarContainer.add(monthHeader, BorderLayout.NORTH);
+    calendarContainer.add(monthNavigationPanel, BorderLayout.NORTH);
     calendarContainer.add(calendarContent, BorderLayout.CENTER);
     calendarContainer.add(sideBarPanel, BorderLayout.WEST);
   
@@ -156,7 +204,7 @@ public class Main {
     frame.add(mainPanel);
 
     // Populate calendar
-    updateCalendar(year, month);
+    updateCalendar(currentYear, currentMonth);
 
     // Display frame 
     frame.setVisible(true);
@@ -212,4 +260,5 @@ public class Main {
 
 	}
 
-}
+} 
+

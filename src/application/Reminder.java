@@ -1,8 +1,19 @@
 package application;
 import java.time.LocalDateTime;
+import javax.swing.*;
+import java.awt.*;
 import java.util.UUID;
 import java.time.Duration;
 public class Reminder {
+	
+		
+	
+
+	
+	
+	
+	
+	
 public enum NotificationType {
 	PUSH,EMAIL,SMS
 }
