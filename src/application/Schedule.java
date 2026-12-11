@@ -11,7 +11,7 @@ import javax.swing.SwingConstants;
 public class Schedule {
 	public Schedule() {
 		
-		JFrame frame = new JFrame("QuickTasks - Reminders");
+		JFrame frame = new JFrame("QuickTasks - Schedule");
 
 		frame.setSize(600, 450);
 		frame.setLocationRelativeTo(null);
@@ -19,7 +19,7 @@ public class Schedule {
 
 		JPanel panel = new JPanel(new BorderLayout());
 
-		JLabel title = new JLabel("Reminders", SwingConstants.CENTER);
+		JLabel title = new JLabel("Schedule", SwingConstants.CENTER);
 		title.setFont(new Font("Arial", Font.BOLD, 24));
 
 		panel.add(title, BorderLayout.NORTH);

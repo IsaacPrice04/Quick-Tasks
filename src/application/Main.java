@@ -157,7 +157,7 @@ public class Main {
         	  new RemindersWindow();
           }
           if(buttonName.equals("Tasks")) {
-        	  new Tasks();
+        	  new TasksWindow();
           }
           if(buttonName.equals("Schedule")) {
         	  new Schedule();

@@ -11,7 +11,7 @@ import javax.swing.SwingConstants;
 public class Inbox {
 	public Inbox() {
 		
-		JFrame frame = new JFrame("QuickTasks - Reminders");
+		JFrame frame = new JFrame("QuickTasks - Inbox");
 
 		frame.setSize(600, 450);
 		frame.setLocationRelativeTo(null);
@@ -19,7 +19,7 @@ public class Inbox {
 
 		JPanel panel = new JPanel(new BorderLayout());
 
-		JLabel title = new JLabel("Reminders", SwingConstants.CENTER);
+		JLabel title = new JLabel("Inbox", SwingConstants.CENTER);
 		title.setFont(new Font("Arial", Font.BOLD, 24));
 
 		panel.add(title, BorderLayout.NORTH);
