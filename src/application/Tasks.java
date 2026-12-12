@@ -1,13 +1,14 @@
 package application;
-import java.awt.BorderLayout;
-import java.awt.Font;
+
+
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-public class Tasks {
+
+public class Tasks implements Serializable{
+	
+	
+private static final long serialVersionUID = 1L;
 private String location, title,id,submitTitle;
 private LocalDateTime startTime,endTime;
 

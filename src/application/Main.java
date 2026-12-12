@@ -28,7 +28,7 @@ public class Main {
 	private JButton[] sideBarButtons = new JButton[7];
 	private int currentYear = 2026;
 	private int currentMonth = 12;
-	
+	private ScheduleTask scheduleTask = new ScheduleTask();
 	
 	public Main() {
 
@@ -145,7 +145,7 @@ public class Main {
 
         sideBarButtons[i].setHorizontalAlignment(SwingConstants.LEFT);
         sideBarButtons[i].setFocusPainted(false);
-        sideBarButtons[i].setBorderPainted(false);
+        sideBarButtons[i].setBorderPainted(true);
         sideBarButtons[i].setContentAreaFilled(false);
         sideBarButtons[i].setMargin(new Insets(5, 10, 5, 5));
         sideBarButtons[i].setFont(new Font("Arial", Font.PLAIN, 13));
@@ -157,7 +157,7 @@ public class Main {
         	  new RemindersWindow();
           }
           if(buttonName.equals("Tasks")) {
-        	  new TasksWindow();
+        	  new TasksWindow(scheduleTask);
           }
           if(buttonName.equals("Schedule")) {
         	  new Schedule();
