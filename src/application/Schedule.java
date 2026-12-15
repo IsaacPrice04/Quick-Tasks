@@ -2,30 +2,17 @@ package application;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.io.Serializable;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-public class Schedule {
-	public Schedule() {
-		
-		JFrame frame = new JFrame("QuickTasks - Schedule");
-
-		frame.setSize(600, 450);
-		frame.setLocationRelativeTo(null);
-		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
-		JPanel panel = new JPanel(new BorderLayout());
-
-		JLabel title = new JLabel("Schedule", SwingConstants.CENTER);
-		title.setFont(new Font("Arial", Font.BOLD, 24));
-
-		panel.add(title, BorderLayout.NORTH);
-
-		frame.add(panel);
-		frame.setVisible(true);
-		}
-
+public class Schedule implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
+	private String title,id;
+	
+	
 }

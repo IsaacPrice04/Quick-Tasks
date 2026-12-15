@@ -1,6 +1,8 @@
 package application;
 import javax.swing.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.YearMonth;
 import java.time.DayOfWeek;
 
@@ -29,9 +31,18 @@ public class Main {
 	private int currentYear = 2026;
 	private int currentMonth = 12;
 	private ScheduleTask scheduleTask = new ScheduleTask();
+	private ScheduleRoutine scheduleRoutine = new ScheduleRoutine();
+	private EventManager eventManager = new EventManager();
+	
+	private ScheduleEngine scheduleEngine = new ScheduleEngine(eventManager);
+	
+	
+	
+	EventManager manager = new EventManager();
+	ScheduleEngine engine = new ScheduleEngine(manager);
 	
 	public Main() {
-
+		
    
     frame = new JFrame("QuickTasks");
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -160,10 +171,10 @@ public class Main {
         	  new TasksWindow(scheduleTask);
           }
           if(buttonName.equals("Schedule")) {
-        	  new Schedule();
+        	  new ScheduleWindow(eventManager);
           }
           if(buttonName.equals("Routines")) {
-        	  new Routines();
+        	  new RoutinesWindow(scheduleRoutine);
           }
           if(buttonName.equals("Search")) {
         	  new Search();
